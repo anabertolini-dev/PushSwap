@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:40:42 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/07 21:21:06 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:35:07 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,5 +57,15 @@ int		parse_number(const char *str, int *out);
 size_t	count_words(const char *str, char sep);
 int		parse_tokens(int argc, char **argv, int **values, int *size);
 int		has_duplicates(int *values, int size);
+void	sb(t_node **b);
+void	ss(t_node **a, t_node **b);
+void	pa(t_node **a, t_node **b);
+void	pb(t_node **a, t_node **b);
+void	ra(t_node **a);
+void	rb(t_node **b);
+void	rr(t_node **a, t_node **b);
+void	rra(t_node **a);
+void	rrb(t_node **b);
+void	rrr(t_node **a, t_node **b);
 
 #endif

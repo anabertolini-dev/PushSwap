@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 10:56:05 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/07 22:36:37 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/08 18:51:00 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,4 +66,17 @@ t_node	*ft_lstlast(t_node *lst)
 	while (lst->next != NULL)
 		lst = lst->next;
 	return (lst);
+}
+
+int	ft_lstsize(t_node *lst)
+{
+	int	len;
+
+	len = 0;
+	while (lst != NULL)
+	{
+		len++;
+		lst = lst->next;
+	}
+	return (len);
 }

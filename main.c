@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:17:30 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/12 13:52:35 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:26:48 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,13 +39,12 @@ static void	execute_strategy(t_config flags, t_node **stack_a,
 {
 	if (flags.strategy == SIMPLE)
 		simple_sort(stack_a, stack_b, size);
-	/*else if (flags.strategy == MEDIUM)
+	else if (flags.strategy == MEDIUM)
 		medium_sort(stack_a, stack_b, size);
-	else if (flags.strategy == COMPLEX)
-		complex_sort(stack_a, stack_b, size);
+	/*else if (flags.strategy == COMPLEX)
+		complex_sort(stack_a, stack_b, size);*/
 	else if (flags.strategy == ADAPTIVE)
 		adaptive_sort(stack_a, stack_b, size);
-	*/
 }
 
 static void	free_input(int *values, t_node **stack_a, t_node **stack_b)

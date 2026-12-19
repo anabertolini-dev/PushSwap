@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_s.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:24:49 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/12 13:14:31 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:29:36 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,4 +56,3 @@ void	print_op(const char *op)
 	write(1, op, ft_strlen(op));
 	write(1, "\n", 1);
 }
-

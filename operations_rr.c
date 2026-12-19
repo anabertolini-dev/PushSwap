@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_rr.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:17:41 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/12 13:19:43 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:30:05 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,12 @@ void	rra(t_node **a)
 {
 	rreverse(a);
 	print_op("rra");
-
 }
+
 void	rrb(t_node **b)
 {
 	rreverse(b);
 	print_op("rrb");
-
 }
 
 void	rrr(t_node **a, t_node **b)

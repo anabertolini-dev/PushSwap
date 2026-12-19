@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:40:42 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/12 15:50:54 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/12 17:27:48 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,9 +50,9 @@ char	*ft_strcpy(char *dest, char *src);
 
 t_node	*ft_lstnew(int content);
 t_node	*ft_lstlast(t_node *lst);
-void	ft_lstadd_front(t_node **lst, t_node *new);
 void	ft_lstadd_back(t_node **lst, t_node *new);
 void	ft_lstclear(t_node **lst);
+int		ft_lstsize(t_node *lst);
 
 char	**ft_split(char const *s, char c);
 void	free_split(char **marray);
@@ -71,8 +71,14 @@ void	write_error(void);
 int		build_list(t_node **stack, int *values, int size);
 
 void	simple_sort(t_node **a, t_node **b, int size);
+void	move_b_to_top(t_node **b, int position, int size);
+void	move_a_to_top(t_node **a, int position, int size);
+void	find_min_max(t_node *stack, int *min_pos, int *max_pos);
 
 void	medium_sort(t_node **a, t_node **b, int size);
+
+double	compute_disorder(t_node *stack);
+void	adaptive_sort(t_node **a, t_node **b, int size);
 
 void	sa(t_node **a);
 void	sb(t_node **b);

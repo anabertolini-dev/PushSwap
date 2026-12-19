@@ -6,7 +6,7 @@
 /*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:50:59 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/03 14:53:41 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/05 23:39:12 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ size_t	count_words(const char *str, char sep)
 	return (count);
 }
 
-int	free_words(char **marray, size_t count)
+static int	free_words(char **marray, size_t count)
 {
 	while (count > 0)
 	{
@@ -42,7 +42,7 @@ int	free_words(char **marray, size_t count)
 	return (0);
 }
 
-int	write_words(const char *str, char **marray, char sep)
+static int	write_words(const char *str, char **marray, char sep)
 {
 	size_t	i;
 	size_t	start;
@@ -88,14 +88,17 @@ char	**ft_split(char const *s, char c)
 	return (marray);
 }
 
-size_t	ft_strlen(const char *s)
+void	free_split(char **marray)
 {
-	size_t	i;
+	int	i;
 
 	i = 0;
-	while (s[i] != '\0')
+	if (marray == NULL)
+		return ;
+	while (marray[i] != NULL)
 	{
+		free(marray[i]);
 		i++;
 	}
-	return (i);
+	free(marray);
 }

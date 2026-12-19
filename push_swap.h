@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:40:42 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/12 17:27:48 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:10:19 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,27 @@ typedef struct s_config
 	t_strategy	strategy;
 }	t_config;
 
+typedef struct s_bench
+{
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
+	int	total;
+}	t_bench;
+
 size_t	ft_strlen(const char *s);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 int		ft_strcmp(const char *s1, const char *s2);
 char	*ft_strcpy(char *dest, char *src);
+void	ft_put_str(char *str);
 
 t_node	*ft_lstnew(int content);
 t_node	*ft_lstlast(t_node *lst);
@@ -70,27 +87,36 @@ void	write_error(void);
 
 int		build_list(t_node **stack, int *values, int size);
 
-void	simple_sort(t_node **a, t_node **b, int size);
-void	move_b_to_top(t_node **b, int position, int size);
-void	move_a_to_top(t_node **a, int position, int size);
+void	simple_sort(t_node **a, t_node **b, int size, t_bench *bench);
+int		is_sorted(t_node *stack);
+void	move_b_to_top(t_node **b, int position, int size, t_bench *bench);
+void	move_a_to_top(t_node **a, int position, int size, t_bench *bench);
 void	find_min_max(t_node *stack, int *min_pos, int *max_pos);
 
-void	medium_sort(t_node **a, t_node **b, int size);
+void	medium_sort(t_node **a, t_node **b, int size, t_bench *bench);
 
 double	compute_disorder(t_node *stack);
-void	adaptive_sort(t_node **a, t_node **b, int size);
+void	adaptive_sort(t_node **a, t_node **b, int size, t_bench *bench);
 
-void	sa(t_node **a);
-void	sb(t_node **b);
-void	ss(t_node **a, t_node **b);
-void	pa(t_node **a, t_node **b);
-void	pb(t_node **a, t_node **b);
-void	ra(t_node **a);
-void	rb(t_node **b);
-void	rr(t_node **a, t_node **b);
-void	rra(t_node **a);
-void	rrb(t_node **b);
-void	rrr(t_node **a, t_node **b);
+void	complex_sort(t_node **a, t_node **b, int size, t_bench *bench);
+
+void	bench_reset(t_bench *bench);
+void	bench_print(double disorder, t_strategy strategy, t_bench bench);
+void	put_disorder(double disorder);
+void	put_number(int n);
+void	count_operation(const char *op);
+
+void	sa(t_node **a, t_bench *bench);
+void	sb(t_node **b, t_bench *bench);
+void	ss(t_node **a, t_node **b, t_bench *bench);
+void	pa(t_node **a, t_node **b, t_bench *bench);
+void	pb(t_node **a, t_node **b, t_bench *bench);
+void	ra(t_node **a, t_bench *bench);
+void	rb(t_node **b, t_bench *bench);
+void	rr(t_node **a, t_node **b, t_bench *bench);
+void	rra(t_node **a, t_bench *bench);
+void	rrb(t_node **b, t_bench *bench);
+void	rrr(t_node **a, t_node **b, t_bench *bench);
 void	print_op(const char *op);
 
 #endif

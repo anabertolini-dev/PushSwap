@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 21:34:16 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/12 16:59:46 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:10:31 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static int	find_chunk_position(t_node *stack, int start, int end)
 	return (-1);
 }
 
-static void	push_chunk(t_node **a, t_node **b, int start, int end)
+static void	push_chunk(t_node **a, t_node **b, int start, int end, t_bench *bench)
 {
 	int	position;
 	int	middle;
@@ -50,16 +50,16 @@ static void	push_chunk(t_node **a, t_node **b, int start, int end)
 	position = find_chunk_position(*a, start, end);
 	while (position != -1)
 	{
-		move_a_to_top(a, position, size_a);
-		pb(a, b);
+		move_a_to_top(a, position, size_a, bench);
+		pb(a, b, bench);
 		size_a--;
 		if ((*b)->index < middle)
-			rb(b);
+			rb(b, bench);
 		position = find_chunk_position(*a, start, end);
 	}
 }
 
-static void	push_back(t_node **a, t_node **b)
+static void	push_back(t_node **a, t_node **b, t_bench *bench)
 {
 	int	min_pos;
 	int	max_pos;
@@ -69,13 +69,13 @@ static void	push_back(t_node **a, t_node **b)
 	while (*b != NULL)
 	{
 		find_min_max(*b, &min_pos, &max_pos);
-		move_b_to_top(b, max_pos, size_b);
-		pa(a, b);
+		move_b_to_top(b, max_pos, size_b, bench);
+		pa(a, b, bench);
 		size_b--;
 	}
 }
 
-void	medium_sort(t_node **a, t_node **b, int size)
+void	medium_sort(t_node **a, t_node **b, int size, t_bench *bench)
 {
 	int	count_chunk;
 	int	chunk_size;
@@ -93,8 +93,8 @@ void	medium_sort(t_node **a, t_node **b, int size)
 		end = start + chunk_size - 1;
 		if (end >= size)
 			end = size - 1;
-		push_chunk(a, b, start, end);
+		push_chunk(a, b, start, end, bench);
 		start = end + 1;
 	}
-	push_back(a, b);
+	push_back(a, b, bench);
 }

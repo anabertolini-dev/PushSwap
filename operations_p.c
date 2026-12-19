@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   operations_p.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 13:14:47 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/12 13:15:38 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:48:06 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	pa(t_node **a, t_node **b)
+void	pa(t_node **a, t_node **b, t_bench *bench)
 {
 	t_node	*first_a;
 	t_node	*first_b;
@@ -31,10 +31,12 @@ void	pa(t_node **a, t_node **b)
 		second_b->prev = NULL;
 	first_b->prev = NULL;
 	*a = first_b;
+	bench->pa++;
+	bench->total++;
 	print_op("pa");
 }
 
-void	pb(t_node **a, t_node **b)
+void	pb(t_node **a, t_node **b, t_bench *bench)
 {
 	t_node	*first_b;
 	t_node	*first_a;
@@ -53,5 +55,7 @@ void	pb(t_node **a, t_node **b)
 		second_a->prev = NULL;
 	first_a->prev = NULL;
 	*b = first_a;
+	bench->pb++;
+	bench->total++;
 	print_op("pb");
 }

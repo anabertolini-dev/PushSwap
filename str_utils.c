@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 10:51:08 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/07 21:13:52 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/14 13:55:33 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,4 +72,9 @@ char	*ft_strcpy(char *dest, char *src)
 	}
 	dest[i] = '\0';
 	return (dest);
+}
+
+void	ft_put_str(char *str)
+{
+	write(2, str, ft_strlen(str));
 }

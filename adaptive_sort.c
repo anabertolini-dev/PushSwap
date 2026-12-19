@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:33:21 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/12 17:28:03 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:30:26 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,15 +39,15 @@ double	compute_disorder(t_node *stack)
 	return ((double)mistakes / total_pairs);
 }
 
-void	adaptive_sort(t_node **a, t_node **b, int size)
+void	adaptive_sort(t_node **a, t_node **b, int size, t_bench *bench)
 {
 	double	disorder;
 
 	disorder = compute_disorder(*a);
 	if (disorder < 0.2)
-		simple_sort(a, b, size);
+		simple_sort(a, b, size, bench);
 	else if (disorder < 0.5)
-		medium_sort(a, b, size);
-	/*else
-		complex_sort(a, b, size);*/
+		medium_sort(a, b, size, bench);
+	else
+		complex_sort(a, b, size, bench);
 }

@@ -6,13 +6,13 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:38:19 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/12 16:42:53 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:10:59 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	move_a_to_top(t_node **a, int position, int size)
+void	move_a_to_top(t_node **a, int position, int size, t_bench *bench)
 {
 	int	i;
 
@@ -21,7 +21,7 @@ void	move_a_to_top(t_node **a, int position, int size)
 		i = 0;
 		while (i < position)
 		{
-			ra(a);
+			ra(a, bench);
 			i++;
 		}
 	}
@@ -30,13 +30,13 @@ void	move_a_to_top(t_node **a, int position, int size)
 		i = 0;
 		while (i < size - position)
 		{
-			rra(a);
+			rra(a, bench);
 			i++;
 		}
 	}
 }
 
-void	move_b_to_top(t_node **b, int position, int size)
+void	move_b_to_top(t_node **b, int position, int size, t_bench *bench)
 {
 	int	i;
 
@@ -45,7 +45,7 @@ void	move_b_to_top(t_node **b, int position, int size)
 		i = 0;
 		while (i < position)
 		{
-			rb(b);
+			rb(b, bench);
 			i++;
 		}
 	}
@@ -54,7 +54,7 @@ void	move_b_to_top(t_node **b, int position, int size)
 		i = 0;
 		while (i < size - position)
 		{
-			rrb(b);
+			rrb(b, bench);
 			i++;
 		}
 	}
@@ -86,4 +86,44 @@ void	find_min_max(t_node *stack, int *min_pos, int *max_pos)
 		stack = stack->next;
 		position++;
 	}
+}
+
+int	is_sorted(t_node *stack)
+{
+	while (stack && stack->next)
+	{
+		if (stack->content > stack->next->content)
+			return (0);
+		stack = stack->next;
+	}
+	return (1);
+}
+
+void	count_operation(const char *op)
+{
+	t_bench g_bench;
+	
+	if (ft_strcmp(op, "sa") == 0)
+		g_bench.sa++;
+	else if (ft_strcmp(op, "sb") == 0)
+		g_bench.sb++;
+	else if (ft_strcmp(op, "ss") == 0)
+		g_bench.ss++;
+	else if (ft_strcmp(op, "pa") == 0)
+		g_bench.pa++;
+	else if (ft_strcmp(op, "pb") == 0)
+		g_bench.pb++;
+	else if (ft_strcmp(op, "ra") == 0)
+		g_bench.ra++;
+	else if (ft_strcmp(op, "rb") == 0)
+		g_bench.rb++;
+	else if (ft_strcmp(op, "rr") == 0)
+		g_bench.rr++;
+	else if (ft_strcmp(op, "rra") == 0)
+		g_bench.rra++;
+	else if (ft_strcmp(op, "rrb") == 0)
+		g_bench.rrb++;
+	else if (ft_strcmp(op, "rrr") == 0)
+		g_bench.rrr++;
+	g_bench.total++;
 }

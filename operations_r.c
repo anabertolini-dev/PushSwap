@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:16:51 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/12 16:38:28 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/14 16:48:33 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,21 +30,27 @@ void	reverse(t_node **s)
 	last->next = first;
 }
 
-void	ra(t_node **a)
+void	ra(t_node **a, t_bench *bench)
 {
 	reverse(a);
+	bench->ra++;
+	bench->total++;
 	print_op("ra");
 }
 
-void	rb(t_node **b)
+void	rb(t_node **b, t_bench *bench)
 {
 	reverse(b);
+	bench->rb++;
+	bench->total++;
 	print_op("rb");
 }
 
-void	rr(t_node **a, t_node **b)
+void	rr(t_node **a, t_node **b, t_bench *bench)
 {
 	reverse(a);
 	reverse(b);
+	bench->rr++;
+	bench->total++;
 	print_op("rr");
 }

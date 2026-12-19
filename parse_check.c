@@ -6,7 +6,7 @@
 /*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:25:35 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/07 20:09:31 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/12 14:05:27 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,12 @@ int	has_duplicates(int *values, int size)
 		while (j < size)
 		{
 			if (values[i] == values[j])
-				return (1);
+				return (0);
 			j++;
 		}
 		i++;
 	}
-	return (0);
+	return (1);
 }
 
 void	write_error(void)

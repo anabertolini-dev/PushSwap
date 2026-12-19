@@ -3,53 +3,48 @@
 /*                                                        :::      ::::::::   */
 /*   operations_r.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:16:51 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/09 19:44:04 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/12 13:21:36 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	ra(t_node **a)
+void	reverse(t_node **s)
 {
 	t_node	*first;
 	t_node	*second;
 	t_node	*last;
 
-	if (a == NULL || *a == NULL || (*a)->next == NULL)
+	if (s == NULL || *s == NULL || (*s)->next == NULL)
 		return ;
-	first = *a;
+	first = *s;
 	second = first->next;
-	last = ft_lstlast(*a);
-	*a = second;
+	last = ft_lstlast(*s);
+	*s = second;
 	first->prev = last;
 	first->next = NULL;
 	second->prev = NULL;
 	last->next = first;
+}
+
+void	ra(t_node **a)
+{
+	reverse(a);
+	print_op("ra");
 }
 
 void	rb(t_node **b)
 {
-	t_node	*first;
-	t_node	*second;
-	t_node	*last;
-
-	if (b == NULL || *b == NULL || (*b)->next == NULL)
-		return ;
-	first = *b;
-	second = first->next;
-	last = ft_lstlast(*b);
-	*b = second;
-	first->prev = last;
-	first->next = NULL;
-	second->prev = NULL;
-	last->next = first;
+	reverse(b);
+	print_op("rb");
 }
 
 void	rr(t_node **a, t_node **b)
 {
-	ra(a);
-	rb(b);
+	reverse(a);
+	reverse(b);
+	print_op("rr");
 }

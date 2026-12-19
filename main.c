@@ -3,22 +3,22 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 18:17:30 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/09 19:38:20 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/12 13:52:35 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	check_values(int argc, char **argv, int **values, int *size)
+static int	check_values(int argc, char **argv, int **values, int *size)
 {
 	*values = NULL;
 	*size = 0;
 	if (parse_tokens(argc, argv, values, size) == FAILURE)
 		return (write_error(), FAILURE);
-	if (has_duplicates(*values, *size))
+	if (has_duplicates(*values, *size) == FAILURE)
 	{
 		free(*values);
 		*values = NULL;
@@ -27,26 +27,28 @@ int	check_values(int argc, char **argv, int **values, int *size)
 	return (SUCCESS);
 }
 
-int	check_input(int argc, char **argv, t_config *flags)
+static int	check_input(int argc, char **argv, t_config *flags)
 {
 	if (parse_flags(argc, argv, flags) == FAILURE)
 		return (write_error(), FAILURE);
 	return (SUCCESS);
 }
 
-void	execute_strategy(t_config flags, t_node **stack_a, t_node **stack_b)
+static void	execute_strategy(t_config flags, t_node **stack_a,
+	t_node **stack_b, int size)
 {
 	if (flags.strategy == SIMPLE)
-		simple_sort(stack_a, stack_b);
-	else if (flags.strategy == MEDIUM)
-		medium_sort(stack_a, stack_b);
+		simple_sort(stack_a, stack_b, size);
+	/*else if (flags.strategy == MEDIUM)
+		medium_sort(stack_a, stack_b, size);
 	else if (flags.strategy == COMPLEX)
-		complex_sort(stack_a, stack_b);
+		complex_sort(stack_a, stack_b, size);
 	else if (flags.strategy == ADAPTIVE)
-		adaptive_sort(stack_a, stack_b);
+		adaptive_sort(stack_a, stack_b, size);
+	*/
 }
 
-void	free_input(int *values, t_node **stack_a, t_node **stack_b)
+static void	free_input(int *values, t_node **stack_a, t_node **stack_b)
 {
 	free(values);
 	ft_lstclear(stack_a);
@@ -76,7 +78,7 @@ int	main(int argc, char **argv)
 		free_input(values, &stack_a, &stack_b);
 		return (1);
 	}
-	execute_strategy(flags, &stack_a, &stack_b);
+	execute_strategy(flags, &stack_a, &stack_b, size);
 	free_input(values, &stack_a, &stack_b);
 	return (0);
 }

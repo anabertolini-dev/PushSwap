@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_rr.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:17:41 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/14 16:48:53 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:03:23 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,8 @@ void	rra(t_node **a, t_bench *bench)
 	rreverse(a);
 	bench->rra++;
 	bench->total++;
-	print_op("rra");
+	if (bench->silent == 0)
+		print_op("rra");
 }
 
 void	rrb(t_node **b, t_bench *bench)
@@ -43,7 +44,8 @@ void	rrb(t_node **b, t_bench *bench)
 	rreverse(b);
 	bench->rrb++;
 	bench->total++;
-	print_op("rrb");
+	if (bench->silent == 0)
+		print_op("rrb");
 }
 
 void	rrr(t_node **a, t_node **b, t_bench *bench)
@@ -52,5 +54,6 @@ void	rrr(t_node **a, t_node **b, t_bench *bench)
 	rreverse(b);
 	bench->rrr++;
 	bench->total++;
-	print_op("rrr");
+	if (bench->silent == 0)
+		print_op("rrr");
 }

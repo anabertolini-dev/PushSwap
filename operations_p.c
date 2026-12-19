@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   operations_p.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 13:14:47 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/14 16:48:06 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:02:54 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ void	pa(t_node **a, t_node **b, t_bench *bench)
 	*a = first_b;
 	bench->pa++;
 	bench->total++;
-	print_op("pa");
+	if (bench->silent == 0)
+		print_op("pa");
 }
 
 void	pb(t_node **a, t_node **b, t_bench *bench)
@@ -57,5 +58,6 @@ void	pb(t_node **a, t_node **b, t_bench *bench)
 	*b = first_a;
 	bench->pb++;
 	bench->total++;
-	print_op("pb");
+	if (bench->silent == 0)
+		print_op("pb");
 }

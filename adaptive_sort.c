@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive_sort.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:33:21 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/14 14:30:26 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:25:10 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,15 +39,11 @@ double	compute_disorder(t_node *stack)
 	return ((double)mistakes / total_pairs);
 }
 
-void	adaptive_sort(t_node **a, t_node **b, int size, t_bench *bench)
+t_strategy	choose_strategy(double disorder)
 {
-	double	disorder;
-
-	disorder = compute_disorder(*a);
 	if (disorder < 0.2)
-		simple_sort(a, b, size, bench);
-	else if (disorder < 0.5)
-		medium_sort(a, b, size, bench);
-	else
-		complex_sort(a, b, size, bench);
+		return (SIMPLE);
+	if (disorder < 0.5)
+		return (MEDIUM);
+	return (COMPLEX);
 }

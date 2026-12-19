@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 12:51:22 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/14 15:38:06 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/17 20:23:06 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,4 +50,3 @@ void	put_disorder(double disorder)
 	put_number(value % 100);
 	ft_put_str("%\n");
 }
-

@@ -3,26 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 21:34:16 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/14 16:10:31 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:37:27 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-static int	ft_sqrt(int nb)
-{
-	int	i;
-
-	i = 1;
-	if (nb <= 0)
-		return (0);
-	while (i * i <= nb)
-		i++;
-	return (i - 1);
-}
 
 static int	find_chunk_position(t_node *stack, int start, int end)
 {
@@ -39,15 +27,15 @@ static int	find_chunk_position(t_node *stack, int start, int end)
 	return (-1);
 }
 
-static void	push_chunk(t_node **a, t_node **b, int start, int end, t_bench *bench)
+static void	push_chunk(t_node **a, t_node **b, t_range range, t_bench *bench)
 {
 	int	position;
 	int	middle;
 	int	size_a;
 
 	size_a = ft_lstsize(*a);
-	middle = (start + end) / 2;
-	position = find_chunk_position(*a, start, end);
+	middle = (range.start + range.end) / 2;
+	position = find_chunk_position(*a, range.start, range.end);
 	while (position != -1)
 	{
 		move_a_to_top(a, position, size_a, bench);
@@ -55,7 +43,7 @@ static void	push_chunk(t_node **a, t_node **b, int start, int end, t_bench *benc
 		size_a--;
 		if ((*b)->index < middle)
 			rb(b, bench);
-		position = find_chunk_position(*a, start, end);
+		position = find_chunk_position(*a, range.start, range.end);
 	}
 }
 
@@ -77,24 +65,21 @@ static void	push_back(t_node **a, t_node **b, t_bench *bench)
 
 void	medium_sort(t_node **a, t_node **b, int size, t_bench *bench)
 {
-	int	count_chunk;
-	int	chunk_size;
-	int	start;
-	int	end;
+	int		chunk_size;
+	t_range	range;
 
-	count_chunk = ft_sqrt(size);
 	if (size <= 100)
 		chunk_size = 15;
 	else
 		chunk_size = 45;
-	start = 0;
-	while (start < size)
+	range.start = 0;
+	while (range.start < size)
 	{
-		end = start + chunk_size - 1;
-		if (end >= size)
-			end = size - 1;
-		push_chunk(a, b, start, end, bench);
-		start = end + 1;
+		range.end = range.start + chunk_size - 1;
+		if (range.end >= size)
+			range.end = size - 1;
+		push_chunk(a, b, range, bench);
+		range.start = range.end + 1;
 	}
 	push_back(a, b, bench);
 }

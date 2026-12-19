@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:40:42 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/14 16:10:19 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/17 22:33:57 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,66 +57,74 @@ typedef struct s_bench
 	int	rrb;
 	int	rrr;
 	int	total;
+	int	silent;
 }	t_bench;
 
-size_t	ft_strlen(const char *s);
-char	*ft_substr(char const *s, unsigned int start, size_t len);
-int		ft_strcmp(const char *s1, const char *s2);
-char	*ft_strcpy(char *dest, char *src);
-void	ft_put_str(char *str);
+typedef struct s_range
+{
+	int	start;
+	int	end;
+}	t_range;
 
-t_node	*ft_lstnew(int content);
-t_node	*ft_lstlast(t_node *lst);
-void	ft_lstadd_back(t_node **lst, t_node *new);
-void	ft_lstclear(t_node **lst);
-int		ft_lstsize(t_node *lst);
+size_t		ft_strlen(const char *s);
+char		*ft_substr(char const *s, unsigned int start, size_t len);
+int			ft_strcmp(const char *s1, const char *s2);
+char		*ft_strcpy(char *dest, char *src);
+void		ft_put_str(char *str);
 
-char	**ft_split(char const *s, char c);
-void	free_split(char **marray);
-size_t	count_words(const char *str, char sep);
+t_node		*ft_lstnew(int content);
+t_node		*ft_lstlast(t_node *lst);
+void		ft_lstadd_back(t_node **lst, t_node *new);
+void		ft_lstclear(t_node **lst);
+int			ft_lstsize(t_node *lst);
 
-int		parse_number(const char *str, int *out);
+char		**ft_split(char const *s, char c);
+void		free_split(char **marray);
+size_t		count_words(const char *str, char sep);
 
-int		parse_flags(int argc, char **str, t_config *flags);
-int		is_flag(const char *str);
+int			parse_number(const char *str, int *out);
 
-int		parse_tokens(int argc, char **argv, int **values, int *size);
+int			parse_flags(int argc, char **str, t_config *flags);
+int			is_flag(const char *str);
 
-int		has_duplicates(int *values, int size);
-void	write_error(void);
+int			parse_tokens(int argc, char **argv, int **values, int *size);
 
-int		build_list(t_node **stack, int *values, int size);
+int			has_duplicates(int *values, int size);
+void		write_error(void);
 
-void	simple_sort(t_node **a, t_node **b, int size, t_bench *bench);
-int		is_sorted(t_node *stack);
-void	move_b_to_top(t_node **b, int position, int size, t_bench *bench);
-void	move_a_to_top(t_node **a, int position, int size, t_bench *bench);
-void	find_min_max(t_node *stack, int *min_pos, int *max_pos);
+int			build_list(t_node **stack, int *values, int size);
 
-void	medium_sort(t_node **a, t_node **b, int size, t_bench *bench);
+void		simple_sort(t_node **a, t_node **b, int size, t_bench *bench);
+int			is_sorted(t_node *stack);
+void		move_b_to_top(t_node **b, int position, int size, t_bench *bench);
+void		move_a_to_top(t_node **a, int position, int size, t_bench *bench);
+void		find_min_max(t_node *stack, int *min_pos, int *max_pos);
 
-double	compute_disorder(t_node *stack);
-void	adaptive_sort(t_node **a, t_node **b, int size, t_bench *bench);
+void		medium_sort(t_node **a, t_node **b, int size, t_bench *bench);
 
-void	complex_sort(t_node **a, t_node **b, int size, t_bench *bench);
+double		compute_disorder(t_node *stack);
+t_strategy	choose_strategy(double disorder);
 
-void	bench_reset(t_bench *bench);
-void	bench_print(double disorder, t_strategy strategy, t_bench bench);
-void	put_disorder(double disorder);
-void	put_number(int n);
-void	count_operation(const char *op);
+void		complex_sort(t_node **a, t_node **b, int size, t_bench *bench);
 
-void	sa(t_node **a, t_bench *bench);
-void	sb(t_node **b, t_bench *bench);
-void	ss(t_node **a, t_node **b, t_bench *bench);
-void	pa(t_node **a, t_node **b, t_bench *bench);
-void	pb(t_node **a, t_node **b, t_bench *bench);
-void	ra(t_node **a, t_bench *bench);
-void	rb(t_node **b, t_bench *bench);
-void	rr(t_node **a, t_node **b, t_bench *bench);
-void	rra(t_node **a, t_bench *bench);
-void	rrb(t_node **b, t_bench *bench);
-void	rrr(t_node **a, t_node **b, t_bench *bench);
-void	print_op(const char *op);
+void		bench_reset(t_bench *bench);
+void		bench_print(double disorder, t_strategy strategy, t_bench bench);
+void		put_disorder(double disorder);
+void		put_number(int n);
+
+void		execute_strategy(t_config flags, t_node **a, t_node **b);
+
+void		sa(t_node **a, t_bench *bench);
+void		sb(t_node **b, t_bench *bench);
+void		ss(t_node **a, t_node **b, t_bench *bench);
+void		pa(t_node **a, t_node **b, t_bench *bench);
+void		pb(t_node **a, t_node **b, t_bench *bench);
+void		ra(t_node **a, t_bench *bench);
+void		rb(t_node **b, t_bench *bench);
+void		rr(t_node **a, t_node **b, t_bench *bench);
+void		rra(t_node **a, t_bench *bench);
+void		rrb(t_node **b, t_bench *bench);
+void		rrr(t_node **a, t_node **b, t_bench *bench);
+void		print_op(const char *op);
 
 #endif

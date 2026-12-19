@@ -6,7 +6,7 @@
 /*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:38:19 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/17 21:57:46 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/18 22:36:03 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,32 +98,3 @@ int	is_sorted(t_node *stack)
 	}
 	return (1);
 }
-
-// void	count_operation(const char *op)
-// {
-// 	t_bench	g_bench;
-
-// 	if (ft_strcmp(op, "sa") == 0)
-// 		g_bench.sa++;
-// 	else if (ft_strcmp(op, "sb") == 0)
-// 		g_bench.sb++;
-// 	else if (ft_strcmp(op, "ss") == 0)
-// 		g_bench.ss++;
-// 	else if (ft_strcmp(op, "pa") == 0)
-// 		g_bench.pa++;
-// 	else if (ft_strcmp(op, "pb") == 0)
-// 		g_bench.pb++;
-// 	else if (ft_strcmp(op, "ra") == 0)
-// 		g_bench.ra++;
-// 	else if (ft_strcmp(op, "rb") == 0)
-// 		g_bench.rb++;
-// 	else if (ft_strcmp(op, "rr") == 0)
-// 		g_bench.rr++;
-// 	else if (ft_strcmp(op, "rra") == 0)
-// 		g_bench.rra++;
-// 	else if (ft_strcmp(op, "rrb") == 0)
-// 		g_bench.rrb++;
-// 	else if (ft_strcmp(op, "rrr") == 0)
-// 		g_bench.rrr++;
-// 	g_bench.total++;
-// }

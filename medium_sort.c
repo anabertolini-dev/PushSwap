@@ -3,14 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 21:34:16 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/17 22:37:27 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/19 21:31:59 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static int	ft_sqrt(int nb)
+{
+	int	i;
+
+	i = 1;
+	if (nb <= 0)
+		return (0);
+	while (i * i <= nb)
+		i++;
+	return (i - 1);
+}
 
 static int	find_chunk_position(t_node *stack, int start, int end)
 {
@@ -68,10 +80,7 @@ void	medium_sort(t_node **a, t_node **b, int size, t_bench *bench)
 	int		chunk_size;
 	t_range	range;
 
-	if (size <= 100)
-		chunk_size = 15;
-	else
-		chunk_size = 45;
+	chunk_size = ft_sqrt(size) * 2;
 	range.start = 0;
 	while (range.start < size)
 	{

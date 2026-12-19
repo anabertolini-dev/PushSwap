@@ -6,7 +6,7 @@
 /*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:17:41 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/17 22:03:23 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:39:11 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,7 @@ void	rra(t_node **a, t_bench *bench)
 	rreverse(a);
 	bench->rra++;
 	bench->total++;
-	if (bench->silent == 0)
-		print_op("rra");
+	print_op("rra");
 }
 
 void	rrb(t_node **b, t_bench *bench)
@@ -44,8 +43,7 @@ void	rrb(t_node **b, t_bench *bench)
 	rreverse(b);
 	bench->rrb++;
 	bench->total++;
-	if (bench->silent == 0)
-		print_op("rrb");
+	print_op("rrb");
 }
 
 void	rrr(t_node **a, t_node **b, t_bench *bench)
@@ -54,6 +52,5 @@ void	rrr(t_node **a, t_node **b, t_bench *bench)
 	rreverse(b);
 	bench->rrr++;
 	bench->total++;
-	if (bench->silent == 0)
-		print_op("rrr");
+	print_op("rrr");
 }

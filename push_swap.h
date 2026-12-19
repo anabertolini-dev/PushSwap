@@ -6,7 +6,7 @@
 /*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:40:42 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/17 22:33:57 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/19 01:06:40 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ typedef struct s_bench
 	int	rrb;
 	int	rrr;
 	int	total;
-	int	silent;
 }	t_bench;
 
 typedef struct s_range
@@ -103,12 +102,13 @@ void		find_min_max(t_node *stack, int *min_pos, int *max_pos);
 void		medium_sort(t_node **a, t_node **b, int size, t_bench *bench);
 
 double		compute_disorder(t_node *stack);
-t_strategy	choose_strategy(double disorder);
+t_strategy	choose_strategy(double disorder, int size);
 
 void		complex_sort(t_node **a, t_node **b, int size, t_bench *bench);
 
 void		bench_reset(t_bench *bench);
-void		bench_print(double disorder, t_strategy strategy, t_bench bench);
+void		bench_print(double disorder, t_strategy strategy, t_bench bench,
+				t_strategy used_strategy);
 void		put_disorder(double disorder);
 void		put_number(int n);
 

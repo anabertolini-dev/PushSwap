@@ -6,7 +6,7 @@
 /*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:24:49 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/17 22:28:40 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:39:20 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,7 @@ void	sa(t_node **a, t_bench *bench)
 	swap(a);
 	bench->sa++;
 	bench->total++;
-	if (bench->silent == 0)
-		print_op("sa");
+	print_op("sa");
 }
 
 void	sb(t_node **b, t_bench *bench)
@@ -46,8 +45,7 @@ void	sb(t_node **b, t_bench *bench)
 	swap(b);
 	bench->sb++;
 	bench->total++;
-	if (bench->silent == 0)
-		print_op("sb");
+	print_op("sb");
 }
 
 void	ss(t_node **a, t_node **b, t_bench *bench)
@@ -56,8 +54,7 @@ void	ss(t_node **a, t_node **b, t_bench *bench)
 	swap(b);
 	bench->ss++;
 	bench->total++;
-	if (bench->silent == 0)
-		print_op("ss");
+	print_op("ss");
 }
 
 void	print_op(const char *op)

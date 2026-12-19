@@ -6,7 +6,7 @@
 /*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 19:33:21 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/17 22:25:10 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/19 00:57:20 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,9 +39,9 @@ double	compute_disorder(t_node *stack)
 	return ((double)mistakes / total_pairs);
 }
 
-t_strategy	choose_strategy(double disorder)
+t_strategy	choose_strategy(double disorder, int size)
 {
-	if (disorder < 0.2)
+	if (size <= 5 || disorder < 0.2)
 		return (SIMPLE);
 	if (disorder < 0.5)
 		return (MEDIUM);

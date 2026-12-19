@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   parse_check.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 12:25:35 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/07 14:20:44 by ana-cmar         ###   ########.fr       */
+/*   Created: 2026/12/07 12:25:35 by andrefe2          #+#    #+#             */
+/*   Updated: 2026/12/07 20:09:31 by andrefe2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	check_dup (int **values, int *size)
+int	has_duplicates(int *values, int size)
 {
 	int	i;
 	int	j;
@@ -24,14 +24,15 @@ int	check_dup (int **values, int *size)
 		while (j < size)
 		{
 			if (values[i] == values[j])
-				return (0);
+				return (1);
 			j++;
 		}
 		i++;
 	}
-	return (1);
+	return (0);
 }
 
-
-
-
+void	write_error(void)
+{
+	write(2, "Error\n", 6);
+}

@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/04 10:56:05 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/04 11:22:15 by ana-cmar         ###   ########.fr       */
+/*   Created: 2026/12/04 10:56:05 by andrefe2          #+#    #+#             */
+/*   Updated: 2026/12/07 22:36:37 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,6 @@ void	ft_lstadd_back(t_node **lst, t_node *new)
 	last = ft_lstlast(*lst);
 	last->next = new;
 	new->prev = last;
-}
-
-void	ft_lstadd_front(t_node **lst, t_node *new)
-{
-	if (lst == NULL || new == NULL)
-		return ;
-	new->prev = NULL;
-	new->next = *lst;
-	if (*lst != NULL)
-		(*lst)->prev = new;
-	*lst = new;
 }
 
 void	ft_lstclear(t_node **lst)

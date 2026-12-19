@@ -4,7 +4,14 @@ CC = cc
 
 CFLAGS = -Wall -Werror -Wextra
 
-SRCS =
+SRCS = build_list.c \
+       ft_split.c \
+       list_utils.c \
+       parse_check.c \
+       parse_flags.c \
+       parse_number.c \
+       parse_tokens.c \
+       str_utils.c
 
 OBJS = $(SRCS:.c=.o)
 

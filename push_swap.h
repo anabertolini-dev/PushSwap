@@ -3,54 +3,59 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:40:42 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/03 14:54:15 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/07 21:21:06 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-#include <stddef.h>
-#include <stdint.h>
+# include <limits.h>
+# include <unistd.h>
+# include <stdlib.h>
 
-typedef struct s_list
+typedef struct s_node
 {
-	int	content;
-	int	index;
-	struct	s_list *next;
-	struct	s_list	*prev;
-}	ps_list;
+	int				content;
+	int				index;
+	struct s_node	*next;
+	struct s_node	*prev;
+}	t_node;
 
-typedef enum s_strategy
+typedef enum e_strategy
 {
 	NO_STRATEGY = -1,
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
 	ADAPTIVE
-}	ps_strategy;
+}	t_strategy;
+
+typedef struct s_config
+{
+	int			bench;
+	t_strategy	strategy;
+}	t_config;
 
 size_t	ft_strlen(const char *s);
 char	**ft_split(char const *s, char c);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+void	free_split(char **marray);
+char	*ft_substr(char const *s, unsigned int start, size_t len);
+int		ft_strcmp(const char *s1, const char *s2);
+char	*ft_strcpy(char *dest, char *src);
+t_node	*ft_lstlast(t_node *lst);
+void	ft_lstclear(t_node **lst);
+void	ft_lstadd_front(t_node **lst, t_node *new);
+void	ft_lstadd_back(t_node **lst, t_node *new);
+t_node	*ft_lstnew(int content);
+int		parse_flags(int argc, char **str, t_config *flags);
+int		is_flag(const char *str);
+int		parse_number(const char *str, int *out);
+size_t	count_words(const char *str, char sep);
+int		parse_tokens(int argc, char **argv, int **values, int *size);
+int		has_duplicates(int *values, int size);
 
 #endif
-
-

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 14:50:59 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/07 19:48:55 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:07:17 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static int	free_words(char **marray, size_t count)
 		free(marray[count]);
 	}
 	free(marray);
-	return (0);
+	return (FAILURE);
 }
 
 static int	write_words(const char *str, char **marray, char sep)
@@ -60,15 +60,15 @@ static int	write_words(const char *str, char **marray, char sep)
 		if (i > start)
 		{
 			marray[count] = ft_substr(str, start, i - start);
-			if (marray[count] == (NULL))
+			if (marray[count] == NULL)
 			{
 				free_words(marray, count);
-				return (0);
+				return (FAILURE);
 			}
 			count++;
 		}
 	}
-	return (1);
+	return (SUCCESS);
 }
 
 char	**ft_split(char const *s, char c)
@@ -82,7 +82,7 @@ char	**ft_split(char const *s, char c)
 	if (!marray)
 		return (NULL);
 	result = write_words(s, marray, c);
-	if (result == 0)
+	if (result == FAILURE)
 		return (NULL);
 	marray[words] = NULL;
 	return (marray);

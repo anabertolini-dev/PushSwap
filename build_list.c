@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 19:24:02 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/07 22:39:00 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:40:18 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,25 +34,24 @@ static void	assign_index(t_node *stack)
 	}
 }
 
-t_node	*build_list(int *values, int size)
+int	build_list(t_node **stack, int *values, int size)
 {
-	t_node	*new_list;
 	t_node	*new_node;
 	int		i;
 
-	new_list = NULL;
+	*stack = NULL;
 	i = 0;
 	while (i < size)
 	{
 		new_node = ft_lstnew(values[i]);
-		if (!new_node)
+		if (new_node == NULL)
 		{
-			ft_lstclear(&new_list);
-			return (NULL);
+			ft_lstclear(stack);
+			return (FAILURE);
 		}
-		ft_lstadd_back(&new_list, new_node);
+		ft_lstadd_back(stack, new_node);
 		i++;
 	}
-	assign_index(new_list);
-	return (new_list);
+	assign_index(*stack);
+	return (SUCCESS);
 }

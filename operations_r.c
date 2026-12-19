@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 20:16:51 by ana-cmar          #+#    #+#             */
-/*   Updated: 2026/12/08 20:42:09 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:44:04 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	ra(t_node **a)
 	t_node	*second;
 	t_node	*last;
 
-	if (a == NULL || *a == NULL || ft_lstsize(*a) <= 1)
+	if (a == NULL || *a == NULL || (*a)->next == NULL)
 		return ;
 	first = *a;
 	second = first->next;
@@ -36,7 +36,7 @@ void	rb(t_node **b)
 	t_node	*second;
 	t_node	*last;
 
-	if (b == NULL || *b == NULL || ft_lstsize(*b) <= 1)
+	if (b == NULL || *b == NULL || (*b)->next == NULL)
 		return ;
 	first = *b;
 	second = first->next;

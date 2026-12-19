@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:40:42 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/08 18:35:07 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:44:45 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,9 @@
 # include <limits.h>
 # include <unistd.h>
 # include <stdlib.h>
+
+# define SUCCESS 1
+# define FAILURE 0
 
 typedef struct s_node
 {

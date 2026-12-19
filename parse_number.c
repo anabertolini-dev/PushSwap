@@ -6,7 +6,7 @@
 /*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 19:21:11 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/07 21:22:59 by ana-cmar         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:03:47 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,20 +61,20 @@ static int	conversion(const char *str, int *out)
 	{
 		result = result * 10 + (str[i] - '0');
 		if (result > limit)
-			return (0);
+			return (FAILURE);
 		i++;
 	}
 	*out = (int)(result * sign);
-	return (1);
+	return (SUCCESS);
 }
 
 int	parse_number(const char *str, int *out)
 {
 	if (is_valid_syntax(str) == 1)
 	{
-		if (conversion(str, out) == 1)
-			return (1);
-		return (0);
+		if (conversion(str, out) == SUCCESS)
+			return (SUCCESS);
+		return (FAILURE);
 	}
-	return (0);
+	return (FAILURE);
 }

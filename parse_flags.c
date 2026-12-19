@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_flags.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: andrefe2 <andrefe2@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: ana-cmar <ana-cmar@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 11:38:26 by andrefe2          #+#    #+#             */
-/*   Updated: 2026/12/07 13:03:18 by andrefe2         ###   ########.fr       */
+/*   Updated: 2026/12/09 19:02:44 by ana-cmar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,17 @@ static int	set_flag(const char *str, t_config *flags)
 	if (value == NO_STRATEGY)
 	{
 		flags->bench = 1;
-		return (1);
+		return (SUCCESS);
 	}
 	if (flags->strategy == NO_STRATEGY)
 	{
 		flags->strategy = value;
-		return (1);
+		return (SUCCESS);
 	}
-	return (0);
+	return (FAILURE);
 }
 
-int	parse_flags(int argc, char **str, t_config *flags)
+int	parse_flags(int argc, char **argv, t_config *flags)
 {
 	int	j;
 
@@ -59,14 +59,14 @@ int	parse_flags(int argc, char **str, t_config *flags)
 	flags->bench = 0;
 	while (j < argc)
 	{
-		if (is_flag(str[j]) == 1)
+		if (is_flag(argv[j]) == 1)
 		{
-			if (set_flag(str[j], flags) == 0)
-				return (0);
+			if (set_flag(argv[j], flags) == FAILURE)
+				return (FAILURE);
 		}
 		j++;
 	}
 	if (flags->strategy == NO_STRATEGY)
 		flags->strategy = ADAPTIVE;
-	return (1);
+	return (SUCCESS);
 }
